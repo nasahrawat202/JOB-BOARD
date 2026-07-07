@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/FRONTEND/Quiz.html"
+      "destination": "/FRONTEND/job-board.html"
     }
   ]
 }
