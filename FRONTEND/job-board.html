@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Board</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/FRONTEND/job-board.css"/>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .search-bar input {
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .search-bar button {
+      padding: 6px 10px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .user-info {
+      color: white;
+      margin-right: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Header Section -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="logo">
+        <!-- Removed logo image -->
+        <span class="brand-name">JobBoard<span style="font-weight: 400;">.com</span></span>
+      </div>
+      <div class="top-info" id="topUserInfo">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search jobs..." />
+          <button onclick="searchJobs()">Search</button>
+        </div>
+        
+        <button onclick="location.href='/FRONTEND/register.html'" class="btn-outline" id="signupBtn">SIGN UP</button>
+        <button onclick="location.href='/FRONTEND/login.html'" class="btn-outline" id="loginBtn">LOG IN</button>
+        <button onclick="logout()" class="btn-outline" id="logoutBtn" style="display:none;">LOG OUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+<nav class="main-nav">
+  <div class="nav-container">
+    <span class="user-info" id="welcomeUser" style="display: none;">Welcome, User</span>
+    <ul class="nav-links">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#about">ABOUT US</a></li>
+      <li><a href="#contact">CONTACT US</a></li>
+      <li><a href="/FRONTEND/job-listing.html">JOBS</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>Find Your Dream Job</h1>
+      <p>Join thousands of employers and job seekers at JobBoard.com</p>
+      <button class="hero-btn">Get Started</button>
+    </div>
+  </section>
+
+  <!-- Dashboard Selection -->
+  <section class="dashboard-options">
+    <h2>Choose Your Dashboard</h2>
+    <div class="dashboard-cards">
+      <div class="card">
+        <h3>Employer Dashboard</h3>
+        <p>Post jobs, manage applicants, and find the best talent for your company.</p>
+        <a href="/FRONTEND/employer-dashboard.html" class="btn">Go to Employer Dashboard</a>
+      </div>
+      <div class="card">
+        <h3>Candidate Dashboard</h3>
+        <p>Search jobs, apply quickly, and track your job applications with ease.</p>
+        <a href="/FRONTEND/candidate-dashboard.html" class="btn">Go to Candidate Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="about-container">
+      <h2 class="centered-heading">Welcome to JobBoard.com</h2>
+      <h3>What We Do</h3>
+      <p>JobBoard.com connects job seekers and employers across all industries through a fast, reliable, and user-friendly platform.</p>
+      <h3>Why Choose Us</h3>
+      <p>Smart search and personalized recommendations help you find your perfect job match.</p>
+      <h3>Key Features</h3>
+      <ul>
+        <li>Personalized dashboards</li>
+        <li>One-click applications</li>
+        <li>Mobile compatibility</li>
+        <li>Job alerts</li>
+        <li>Resume builder</li>
+        <li>Real-time application tracking</li>
+      </ul>
+      <h3>For Employers</h3>
+      <p>Post jobs, manage applicants, and connect with top talent using AI-powered tools.</p>
+      <h3>For Job Seekers</h3>
+      <p>Create profiles, upload resumes, track applications, and receive alerts.</p>
+      <h3>Our Mission</h3>
+      <p>To simplify hiring and job searching through speed, accessibility, and innovation.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <h2>Contact Us</h2>
+      <p>Email: support@jobboard.com</p>
+      <p>Phone: +91 xxxxxxxxxx</p>
+      <p>Location: Noida, India</p>
+    </div>
+  </section>
+
+  <!-- JS -->
+  <script src="/FRONTEND/job-board.js"></script>
+  <script>
+    // Check logged-in user from localStorage
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (loggedInUser) {
+      document.getElementById("signupBtn").style.display = "none";
+      document.getElementById("loginBtn").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      document.getElementById("welcomeUser").innerText = `Welcome, ${loggedInUser.name || loggedInUser.email}`;
+      document.getElementById("welcomeUser").style.display = "inline-block";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "/FRONTEND/login.html";
+    }
+  </script>
+</body>
+</html>

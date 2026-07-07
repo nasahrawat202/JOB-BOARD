@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apply for Job</title>
+  <link rel="stylesheet" href="/FRONTEND/job-board.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">JobBoard</div>
+      <ul>
+        <li><a href="/FRONTEND/job-board.html">Home</a></li>
+        <li><a href="/FRONTEND/jobs.html">Jobs</a></li>
+        <li><a href="/FRONTEND/login.html">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="container">
+    <h2>Apply for Job</h2>
+    <form id="applyForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="coverLetter" placeholder="Cover Letter" required></textarea>
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("applyForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Application submitted successfully!");
+      window.location.href = "/FRONTEND/candidate-dashboard.html";
+    });
+  </script>
+</body>
+</html>

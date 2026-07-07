@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="/FRONTEND/job-board.css" />
+  <style>
+    .dashboard {
+      padding: 100px 20px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+    }
+
+    .dashboard h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .post-job-form {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      color: #fff;
+    }
+
+    .post-job-form input, .post-job-form textarea, .post-job-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .post-job-form button {
+      background-color: #00b894;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .job-list {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .job-item {
+      border-bottom: 1px solid #666;
+      padding: 10px 0;
+    }
+
+    .job-item h4 {
+      margin: 0;
+    }
+
+    .job-item button {
+      margin-right: 10px;
+      background-color: #d63031;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .job-item button.edit {
+      background-color: #0984e3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div class="logo">
+        <img src="/FRONTEND/logo.png" alt="JobBoard Logo"/>
+        <span class="brand-name">JobBoard<span style="font-weight: 400;">.com</span></span>
+      </div>
+      <div class="top-info">
+        <button onclick="window.location.href='/FRONTEND/job-board.html'" class="btn-outline" style="margin-right: 10px;">BACK TO HOME</button>
+        <button onclick="logout()" class="btn-outline">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="dashboard">
+    <!-- Post a Job Form -->
+    <div class="post-job-form">
+      <h2>Post a New Job</h2>
+      <form id="jobForm">
+        <input type="text" id="title" placeholder="Job Title" required />
+        <input type="text" id="company" placeholder="Company Name" required />
+        <input type="text" id="location" placeholder="Location" required />
+        <input type="text" id="salary" placeholder="Salary" required />
+        <select id="type">
+          <option value="Full-Time">Full-Time</option>
+          <option value="Part-Time">Part-Time</option>
+          <option value="Internship">Internship</option>
+        </select>
+        <textarea id="description" placeholder="Job Description" rows="4" required></textarea>
+        <input type="text" id="skills" placeholder="Skills (comma-separated)" />
+        <button type="submit">Post Job</button>
+      </form>
+    </div>
+
+    <!-- Posted Jobs -->
+    <div class="job-list">
+      <h2>Your Posted Jobs</h2>
+      <div id="postedJobsContainer"></div>
+    </div>
+  </section>
+
+  <script src="/FRONTEND/employer.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Listings</title>
+  <link rel="stylesheet" href="/FRONTEND/job-board.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .job {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .job h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      margin-top: 10px;
+      margin-right: 10px;
+      padding: 8px 16px;
+      border: none;
+      background-color: #00bcd4;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover { background-color: #0097a7; }
+
+    .search-container {
+      margin: 20px;
+      text-align: center;
+    }
+
+    .search-container input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .back-btn {
+      margin: 20px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #673ab7;
+      color: white;
+      cursor: pointer;
+    }
+
+    .back-btn:hover { background-color: #5e35b1; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: #1e1e1e;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 550px;
+      color: white;
+    }
+
+    .modal-content input,
+    .modal-content textarea {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #2e2e2e;
+      color: #fff;
+    }
+
+    .modal-content input[type="file"] {
+      background: none;
+      padding: 0;
+    }
+
+    #fileNameDisplay {
+      font-size: 0.9em;
+      margin-bottom: 10px;
+      color: #ccc;
+    }
+
+    .modal-buttons {
+      text-align: right;
+    }
+
+    .modal-buttons button {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="back-btn" onclick="goBack()">⬅ Go Back</button>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search jobs by title, company, location..." oninput="searchJobs()">
+  </div>
+
+  <div id="jobContainer"></div>
+
+  <!-- Application Modal -->
+  <div class="modal" id="applyModal">
+    <div class="modal-content">
+      <h2>Apply for Job</h2>
+      <input type="text" id="applicantName" placeholder="Full Name" required />
+      <input type="email" id="applicantEmail" placeholder="Email" required />
+      <input type="text" id="applicantPhone" placeholder="Phone Number" required />
+      <input type="text" id="applicantExperience" placeholder="Years of Experience" required />
+      <textarea id="applicantCover" placeholder="Cover Letter" rows="4" required></textarea>
+      <input type="url" id="applicantLinkedIn" placeholder="LinkedIn Profile (optional)" />
+      <input type="url" id="applicantGitHub" placeholder="GitHub Profile (optional)" />
+      <input type="file" id="applicantResume" accept=".pdf,.doc,.docx" />
+      <p id="fileNameDisplay">No file chosen</p>
+      <div class="modal-buttons">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn" onclick="submitApplication()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allJobs = [];
+    let selectedJobId = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const jobContainer = document.getElementById("jobContainer");
+
+      const sampleJobs = [
+        { id: 1, title: "Frontend Developer", company: "TechCorp", location: "Remote", description: "Build UI", salary: "₹6–10 LPA", type: "Full-time" },
+        { id: 2, title: "Backend Engineer", company: "DevSolutions", location: "Delhi", description: "Build APIs", salary: "₹8–12 LPA", type: "Full-time" },
+        { id: 3, title: "UI/UX Designer", company: "Creative Minds", location: "Bangalore", description: "Design UI/UX", salary: "₹5–9 LPA", type: "Part-time" },
+        { id: 4, title: "Software Tester", company: "QA Hub", location: "Mumbai", description: "Test apps", salary: "₹4–7 LPA", type: "Contract" }
+      ];
+
+      const employerJobs = (JSON.parse(localStorage.getItem("employerJobs")) || []).map((job, i) => ({
+        ...job,
+        id: sampleJobs.length + i + 1
+      }));
+
+      allJobs = [...sampleJobs, ...employerJobs];
+
+      function displayJobs(jobs) {
+        jobContainer.innerHTML = "";
+
+        if (jobs.length === 0) {
+          jobContainer.innerHTML = "<p>No jobs found.</p>";
+          return;
+        }
+
+        jobs.forEach(job => {
+          const div = document.createElement("div");
+          div.classList.add("job");
+          div.innerHTML = `
+            <h3>${job.title}</h3>
+            <p><strong>Company:</strong> ${job.company}</p>
+            <p><strong>Location:</strong> ${job.location}</p>
+            <p><strong>Type:</strong> ${job.type}</p>
+            <p><strong>Salary:</strong> ${job.salary}</p>
+            <p>${job.description}</p>
+            <button class="btn apply-btn" data-id="${job.id}">Apply Now</button>
+            <button class="btn save-btn" data-id="${job.id}">Save Job</button>
+          `;
+          jobContainer.appendChild(div);
+        });
+
+        document.querySelectorAll(".apply-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            selectedJobId = parseInt(e.target.dataset.id);
+            openModal();
+          });
+        });
+
+        document.querySelectorAll(".save-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            const jobId = parseInt(e.target.dataset.id);
+            const job = allJobs.find(j => j.id === jobId);
+            let saved = JSON.parse(localStorage.getItem("savedJobs")) || [];
+            if (!saved.some(j => j.id === job.id)) {
+              saved.push(job);
+              localStorage.setItem("savedJobs", JSON.stringify(saved));
+              alert("Job saved!");
+            } else {
+              alert("Job already saved.");
+            }
+          });
+        });
+      }
+
+      displayJobs(allJobs);
+
+      window.searchJobs = () => {
+        const query = document.getElementById("searchInput").value.toLowerCase();
+        const filtered = allJobs.filter(job =>
+          job.title.toLowerCase().includes(query) ||
+          job.company.toLowerCase().includes(query) ||
+          job.description.toLowerCase().includes(query) ||
+          job.location.toLowerCase().includes(query) ||
+          job.type.toLowerCase().includes(query)
+        );
+        displayJobs(filtered);
+      };
+
+      document.getElementById("applicantResume").addEventListener("change", e => {
+        const file = e.target.files[0];
+        document.getElementById("fileNameDisplay").textContent = file ? file.name : "No file chosen";
+      });
+    });
+
+    function openModal() {
+      document.getElementById("applyModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("applyModal").style.display = "none";
+      clearForm();
+    }
+
+    function clearForm() {
+      document.getElementById("applicantName").value = "";
+      document.getElementById("applicantEmail").value = "";
+      document.getElementById("applicantPhone").value = "";
+      document.getElementById("applicantExperience").value = "";
+      document.getElementById("applicantCover").value = "";
+      document.getElementById("applicantLinkedIn").value = "";
+      document.getElementById("applicantGitHub").value = "";
+      document.getElementById("applicantResume").value = "";
+      document.getElementById("fileNameDisplay").textContent = "No file chosen";
+    }
+
+    function submitApplication() {
+      const name = document.getElementById("applicantName").value.trim();
+      const email = document.getElementById("applicantEmail").value.trim();
+      const phone = document.getElementById("applicantPhone").value.trim();
+      const experience = document.getElementById("applicantExperience").value.trim();
+      const cover = document.getElementById("applicantCover").value.trim();
+      const linkedin = document.getElementById("applicantLinkedIn").value.trim();
+      const github = document.getElementById("applicantGitHub").value.trim();
+      const resumeFile = document.getElementById("applicantResume").files[0];
+
+      if (!name || !email || !phone || !experience || !cover) {
+        alert("Please fill out all required fields.");
+        return;
+      }
+
+      const job = allJobs.find(j => j.id === selectedJobId);
+      if (job) {
+        let appliedJobs = JSON.parse(localStorage.getItem("appliedJobs")) || [];
+        appliedJobs.push({
+          ...job,
+          applicant: {
+            name, email, phone, experience, cover,
+            linkedin, github,
+            resumeFileName: resumeFile ? resumeFile.name : null
+          }
+        });
+        localStorage.setItem("appliedJobs", JSON.stringify(appliedJobs));
+        alert("Application submitted successfully!");
+        closeModal();
+      }
+    }
+
+    function goBack() {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        const role = localStorage.getItem("userRole");
+        window.location.href = role === "employer" ? "/FRONTEND/employer-dashboard.html" : "/FRONTEND/candidate-dashboard.html";
+      }
+    }
+  </script>
+</body>
+</html>

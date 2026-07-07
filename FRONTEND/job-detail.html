@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Detail | Job Board</title>
+  <link rel="icon" href="/FRONTEND/favicon.png" type="image/png" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 40px;
+    }
+
+    .job-detail {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #1db954;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #16a34a;
+    }
+
+    .not-found {
+      text-align: center;
+      color: #ccc;
+      margin-top: 50px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="job-detail" id="jobDetailContainer"></div>
+
+  <script>
+    const container = document.getElementById("jobDetailContainer");
+
+    // Get selected job from localStorage
+    const job = JSON.parse(localStorage.getItem("selectedJob"));
+
+    if (!job) {
+      container.innerHTML = "<div class='not-found'>⚠️ No job selected.</div>";
+    } else {
+      container.innerHTML = `
+        <h2>${job.title}</h2>
+        <p><strong>Company:</strong> ${job.company}</p>
+        <p><strong>Location:</strong> ${job.location}</p>
+        <p><strong>Description:</strong> ${job.description}</p>
+        <button class="back-btn" onclick="goBack()">← Go Back</button>
+      `;
+    }
+
+    function goBack() {
+      const userRole = localStorage.getItem("userRole");
+      if (userRole === "employer") {
+        window.location.href = "/FRONTEND/employer-dashboard.html";
+      } else if (userRole === "candidate") {
+        window.location.href = "/FRONTEND/candidate-dashboard.html";
+      } else {
+        window.location.href = "/FRONTEND/job-listing.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

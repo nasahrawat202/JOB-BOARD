@@ -1,0 +1,395 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Use modern font */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: #000;
+}
+
+/* Top Header Section (Glass Effect) */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Navigation Bar */
+.main-nav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Topbar and Navbar common container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 45px;
+  margin-right: 10px;
+}
+
+.brand-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.top-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.btn-outline {
+  border: 1px solid #fff;
+  padding: 6px 15px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: black;
+}
+
+/* Navigation Menu */
+
+/* Navigation Bar */
+.main-nav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 40px; /* this gives spacing left & right */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+#welcomeUser {
+  visibility: hidden; /* hidden but occupies space */
+  color: #fff;
+  font-weight: 600;
+}
+
+#welcomeUser.show {
+  visibility: visible;
+}
+
+
+/* Hero Section with Scrolling Background */
+.hero {
+  margin-top: 120px;
+  height: 100vh;
+  background-image: url('../PUB/LAPTOP.jpg');
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.hero-btn {
+  padding: 12px 25px;
+  background-color: #1e40af;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #3b82f6;
+}
+
+/* ======= About Section ======= */
+.about {
+  padding: 80px 20px;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.about-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-container h2 {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #0f172a;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.about-container h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+}
+
+.about-container p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #334155;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.about-container ul {
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+.about-container ul li {
+  font-size: 17px;
+  color: #334155;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ========== Job Listing Section ========== */
+.listing-section {
+  padding: 100px 40px 40px;
+  background: #f0f0f0;
+  color: #000;
+  min-height: 100vh;
+}
+
+.job-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.job-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+}
+
+.job-card h3 {
+  margin: 0;
+  color: #1a73e8;
+  font-size: 20px;
+}
+
+.job-card p {
+  margin: 10px 0;
+  color: #444;
+}
+
+.job-card button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.job-card button:hover {
+  background: #0c57c4;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 768px) {
+  .top-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .about-container h2 {
+    font-size: 28px;
+  }
+
+  .about-container h3 {
+    font-size: 20px;
+  }
+
+  .about-container p,
+  .about-container ul li {
+    font-size: 16px;
+  }
+}
+.dashboard-options {
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  margin: 40px auto;
+  max-width: 1200px;
+  color: #fff;
+}
+
+.dashboard-options h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.dashboard-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start; /* keep to the left side */
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 25px;
+  border-radius: 16px;
+  width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 15px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.card .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.card .btn:hover {
+  background: #2563eb;
+}

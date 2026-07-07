@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidate Dashboard</title>
+  <link rel="stylesheet" href="/FRONTEND/job-board.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #121212;
+      color: #fff;
+    }
+
+    .dashboard {
+      padding: 100px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .section h2 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .job-card {
+      background: #fff;
+      color: #000;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .job-card:hover {
+      transform: scale(1.01);
+    }
+
+    .job-card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .job-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 30px;
+      margin-right: 10px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .top-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .top-bar .btn-outline,
+    .top-bar .back-btn {
+      background-color: transparent;
+      color: white;
+      border: 1px solid white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+
+    .top-bar .btn-outline:hover,
+    .top-bar .back-btn:hover {
+      background-color: #00cec9;
+      border-color: #00cec9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="logo">
+      <img src="/FRONTEND/logo.png" alt="JobBoard Logo" />
+      <span class="brand-name">JobBoard<span style="font-weight: 400;">.com</span></span>
+    </div>
+    <div class="top-info">
+      <button onclick="goBack()" class="back-btn">← Back to Home</button>
+      <button onclick="logout()" class="btn-outline">LOGOUT</button>
+    </div>
+  </div>
+
+  <section class="dashboard">
+    <div class="section">
+      <h2>Profile Information</h2>
+      <p><strong>Name:</strong> <span id="candidateName">-</span></p>
+      <p><strong>Email:</strong> <span id="candidateEmail">-</span></p>
+    </div>
+
+    <div class="section">
+      <h2>Saved Jobs</h2>
+      <div id="savedJobsContainer"></div>
+    </div>
+
+    <div class="section">
+      <h2>Applied Jobs</h2>
+      <div id="appliedJobsContainer"></div>
+    </div>
+  </section>
+
+  <script src="/FRONTEND/candidate.js"></script>
+</body>
+</html>
